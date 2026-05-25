@@ -1,0 +1,130 @@
+{
+  "theme": "LIGHT",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "rationale": "Enterprise data management requires clarity, strict hierarchy, and functional precision. A light theme with Swiss brutalist principles ensures dense data tables are highly readable without visual fatigue.",
+  "typography": {
+    "heading_font": "Chivo",
+    "body_font": "IBM Plex Sans",
+    "monospace_font": "IBM Plex Mono",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl tracking-tight",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "overline": "text-xs uppercase tracking-[0.2em] font-medium"
+    },
+    "font_weights": {
+      "headings": "font-bold",
+      "body": "font-normal"
+    }
+  },
+  "colors": {
+    "background": {
+      "app": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "surface_hover": "#F1F5F9"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#475569",
+      "muted": "#64748B",
+      "inverse": "#FFFFFF"
+    },
+    "brand": {
+      "primary": "#0052CC",
+      "primary_hover": "#0043A6",
+      "accent": "#F59E0B"
+    },
+    "semantic": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "border": {
+      "default": "#E2E8F0",
+      "focus": "#0052CC"
+    }
+  },
+  "layout_and_spacing": {
+    "grid_strategy": "Control Room Grid",
+    "gaps": "gap-4 md:gap-6",
+    "container_padding": "p-6 md:p-8",
+    "radii": {
+      "card": "rounded-md",
+      "button": "rounded-sm",
+      "input": "rounded-sm"
+    },
+    "borders": "1px solid #E2E8F0",
+    "shadows": {
+      "card": "shadow-sm",
+      "hover": "shadow-md"
+    },
+    "rules": [
+      "No full-screen gradients.",
+      "Cards have 1px borders and minimal shadow. Do not overuse cards.",
+      "Data tables use dense padding to fit maximum data.",
+      "Use subgrids for dashboard metrics if necessary.",
+      "Containers with border must have internal padding."
+    ]
+  },
+  "components": {
+    "data_table": {
+      "style": "Shadcn UI custom. Remove rounded corners on internal table cells. Use sticky headers for long inventory lists.",
+      "interactions": "Hover state on rows must highlight background to #F1F5F9."
+    },
+    "buttons": {
+      "style": "Solid sharp edges (rounded-sm). High contrast text. Focus rings must be 2px offset."
+    },
+    "forms": {
+      "inputs": "Shadcn UI inputs. 1px border. No heavy shadows.",
+      "select": "Shadcn Select for Company, Device Type, etc.",
+      "date": "Shadcn Calendar for Date Pickers (e.g. Fatura Tarihi, Sevk Tarihi)."
+    },
+    "navigation": {
+      "sidebar": "Fixed left sidebar. Clean white surface with right border. Active state highlighted in #0052CC."
+    },
+    "notifications": {
+      "toast": "Use Sonner for all success/error feedback."
+    }
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "install_command": "yarn add @phosphor-icons/react",
+    "style": "Duotone or regular weight, matching the dense data needs of an admin panel."
+  },
+  "motion_and_interactions": {
+    "hover": "transition-colors duration-200 ease-in-out",
+    "modals": "Fade in with slight scale up.",
+    "accessibility": "Ensure focus-visible is distinct (ring-2 ring-primary ring-offset-2). Respect prefers-reduced-motion."
+  },
+  "image_urls": [
+    {
+      "category": "login_background",
+      "url": "https://static.prod-images.emergentagent.com/jobs/ff112d41-bd95-4f22-aa93-57a71cc078c7/images/f9e0eab1bee407c4d49c8a64f529c3a702a8bfff62948a41a16b23fa41d9d116.png",
+      "description": "Abstract Swiss geometric design to be used on the split-screen login page (half form, half image)."
+    },
+    {
+      "category": "auth_fallback_or_settings_banner",
+      "url": "https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Modern server room imagery if an alternative hero or banner is required for the internal dashboard."
+    }
+  ],
+  "testing": {
+    "data_testid_rules": "All interactive elements (buttons, inputs, select items, table rows, tab triggers, export buttons) MUST have data-testid attributes in kebab-case format reflecting their role (e.g., login-submit-button, inventory-add-button, company-filter-select)."
+  },
+  "instructions_to_main_agent": [
+    "Build a robust React (JavaScript, not TS) + Tailwind + Shadcn UI admin panel.",
+    "Target Envanter Sistemi requires role-based rendering. Ensure standard Users only see devices tied to their assigned companies, while Admins see all.",
+    "Implement the Dashboard with metrics (Total Devices, Users, Companies).",
+    "Inventory Fields mapping: Kullanıcı, Donanım ID, Kullanıcı ID, Cihaz Cinsi, Şirket, Bölge, Marka-Model, Seri Numarası, IMEI I/II, Fatura Tarihi, Tedarikçi, Açıklama, Windows Lisans, Office Lisans.",
+    "Provide filtering by Company, Region, and Device Type.",
+    "Ensure 'Export to PDF/Excel' buttons exist and have data-testids.",
+    "Keep Turkish language for the entire UI.",
+    "Install and use @phosphor-icons/react for icons.",
+    "Install recharts for any dashboard charts (e.g., Devices per Company).",
+    "Use standard HTML div with flex/grid for layout, rely on Shadcn for interactive pieces (Select, Dialog, Form, Table, Tabs)."
+  ]
+}
