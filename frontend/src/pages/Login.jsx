@@ -4,7 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { LockKey, User as UserIcon, Eye, EyeSlash } from "@phosphor-icons/react";
+import { LockKey, EnvelopeSimple, Eye, EyeSlash } from "@phosphor-icons/react";
 
 export default function Login() {
   const { login, user } = useAuth();
@@ -41,13 +41,10 @@ export default function Login() {
         <div className="w-full max-w-md">
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-11 h-11 bg-[var(--te-brand)] flex items-center justify-center text-white font-display text-xl">
-                T
-              </div>
-              <div>
-                <div className="font-display text-lg leading-tight">TARGET</div>
+              <img src="/target-logo.png" alt="Target Bilişim" className="h-14 w-auto object-contain" />
+              <div className="border-l border-[var(--te-border)] pl-3">
                 <div className="text-[10px] uppercase tracking-[0.25em] text-slate-500">
-                  Envanter Sistemi
+                  Envanter<br/>Sistemi
                 </div>
               </div>
             </div>
@@ -63,15 +60,15 @@ export default function Login() {
           <form onSubmit={onSubmit} className="space-y-5" data-testid="login-form">
             <div>
               <label className="text-xs uppercase tracking-wider font-semibold text-slate-600 block mb-2">
-                Kullanıcı Adı
+                E-posta
               </label>
               <div className="relative">
-                <UserIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <EnvelopeSimple size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <Input
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
-                  autoComplete="username"
+                  placeholder="envanter@target.local"
+                  autoComplete="email"
                   required
                   data-testid="login-username-input"
                   className="pl-9 h-11 rounded-sm"
@@ -124,7 +121,7 @@ export default function Login() {
 
             <div className="text-xs text-slate-500 pt-4 border-t border-[var(--te-border)]">
               <span className="font-medium text-slate-700">Varsayılan giriş:</span>{" "}
-              <code className="font-mono text-slate-700">admin / admin</code>
+              <code className="font-mono text-slate-700">envanter@target.local / admin</code>
             </div>
           </form>
         </div>

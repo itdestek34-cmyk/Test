@@ -170,15 +170,25 @@ def seed_initial_data():
         db.commit()
 
         # Seed admin
-        admin_username = os.environ.get("ADMIN_USERNAME", "admin")
+        admin_username = os.environ.get("ADMIN_USERNAME", "envanter@target.local")
         admin_password = os.environ.get("ADMIN_PASSWORD", "admin")
-        admin = db.query(User).filter(User.username == admin_username).first()
         all_companies = db.query(Company).all()
+
+        # Migrate legacy 'admin' username -> new email-based username
+        legacy = db.query(User).filter(User.username == "admin").first()
+        if legacy and admin_username != "admin":
+            existing_new = db.query(User).filter(User.username == admin_username).first()
+            if not existing_new:
+                legacy.username = admin_username
+                legacy.email = admin_username
+                db.commit()
+
+        admin = db.query(User).filter(User.username == admin_username).first()
         if not admin:
             admin = User(
                 username=admin_username,
                 full_name="Sistem Yöneticisi",
-                email="admin@target.local",
+                email=admin_username,
                 password_hash=hash_password(admin_password),
                 role="admin",
                 permissions=ALL_PERMISSIONS,

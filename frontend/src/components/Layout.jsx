@@ -43,13 +43,10 @@ export default function Layout() {
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-[var(--te-border)] flex flex-col sticky top-0 h-screen" data-testid="main-sidebar">
         <div className="px-6 py-6 border-b border-[var(--te-border)]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-[var(--te-brand)] flex items-center justify-center text-white font-display text-lg">
-              T
-            </div>
-            <div>
-              <div className="font-display text-base leading-tight">TARGET</div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Envanter Sistemi</div>
+          <div className="flex items-center gap-2">
+            <img src="/target-logo.png" alt="Target Bilişim" className="h-10 w-auto object-contain" />
+            <div className="border-l border-[var(--te-border)] pl-2 ml-1">
+              <div className="text-[9px] uppercase tracking-[0.2em] text-slate-500 leading-tight">Envanter<br/>Sistemi</div>
             </div>
           </div>
         </div>
