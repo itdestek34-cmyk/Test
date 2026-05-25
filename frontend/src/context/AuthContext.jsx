@@ -12,24 +12,22 @@ export function AuthProvider({ children }) {
       const { data } = await api.get("/auth/me");
       setUser(data);
     } catch (e) {
+      // 401 = no active session; not an error worth surfacing
       setUser(null);
     } finally {
       setLoading(false);
     }
   }, []);
 
+  // On mount, probe the session cookie. If valid, populate user.
   useEffect(() => {
-    if (localStorage.getItem("te_token")) {
-      fetchMe();
-    } else {
-      setLoading(false);
-    }
+    fetchMe();
   }, [fetchMe]);
 
   const login = async (username, password) => {
     try {
       const { data } = await api.post("/auth/login", { username, password });
-      localStorage.setItem("te_token", data.access_token);
+      // httpOnly cookie is set by the server; we only keep user in memory.
       setUser(data.user);
       return { ok: true };
     } catch (e) {
@@ -41,9 +39,9 @@ export function AuthProvider({ children }) {
     try {
       await api.post("/auth/logout");
     } catch (e) {
-      // ignore
+      // Logout failures shouldn't block local state cleanup
+      console.debug("logout request failed:", e?.message);
     }
-    localStorage.removeItem("te_token");
     setUser(null);
   };
 

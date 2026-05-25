@@ -115,8 +115,8 @@ export default function Dashboard() {
                       <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
                       <Tooltip contentStyle={{ fontSize: 12, borderRadius: 4 }} />
                       <Bar dataKey="count" radius={[4, 4, 0, 0]}>
-                        {stats.inventory_by_company.map((_, i) => (
-                          <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                        {stats.inventory_by_company.map((row) => (
+                          <Cell key={row.name} fill={PIE_COLORS[stats.inventory_by_company.indexOf(row) % PIE_COLORS.length]} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -135,7 +135,7 @@ export default function Dashboard() {
                     const total = stats.total_inventory || 1;
                     const pct = Math.round((row.count / total) * 100);
                     return (
-                      <div key={i} className="space-y-1">
+                      <div key={row.name} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-medium">{row.name}</span>
                           <span className="font-mono text-slate-500">{row.count} · {pct}%</span>

@@ -106,7 +106,7 @@ export function PageHeader({ title, subtitle, actions, breadcrumbs }) {
       {breadcrumbs && (
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
           {breadcrumbs.map((b, i) => (
-            <React.Fragment key={i}>
+            <React.Fragment key={`${b}-${i}`}>
               {i > 0 && <CaretRight size={10} />}
               <span>{b}</span>
             </React.Fragment>

@@ -127,10 +127,9 @@ export default function Service() {
   };
 
   const exportFile = async (format) => {
-    const token = localStorage.getItem("te_token");
     const url = `${API}/export/service?format=${format}`;
     try {
-      const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, credentials: "include" });
+      const res = await fetch(url, { credentials: "include" });
       if (!res.ok) {
         const j = await res.json().catch(() => ({ detail: "Hata" }));
         toast.error(formatApiErrorDetail(j.detail));

@@ -3,19 +3,11 @@ import axios from "axios";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
 
+// Cookie-based auth: httpOnly access_token cookie is set by /api/auth/login
+// and automatically sent on every request via withCredentials.
 const api = axios.create({
   baseURL: API,
   withCredentials: true,
-});
-
-// Attach Bearer token if present in localStorage
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("te_token");
-  if (token) {
-    config.headers = config.headers || {};
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
 });
 
 export function formatApiErrorDetail(detail) {

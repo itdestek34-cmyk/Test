@@ -27,9 +27,7 @@ export default function BackupCard() {
   const onDownload = async () => {
     setDownloading(true);
     try {
-      const token = localStorage.getItem("te_token");
       const res = await fetch(`${API}/backup/download`, {
-        headers: { Authorization: `Bearer ${token}` },
         credentials: "include",
       });
       if (!res.ok) {
@@ -64,10 +62,8 @@ export default function BackupCard() {
     try {
       const fd = new FormData();
       fd.append("file", pendingFile);
-      const token = localStorage.getItem("te_token");
       const res = await fetch(`${API}/backup/restore`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
         credentials: "include",
         body: fd,
       });
