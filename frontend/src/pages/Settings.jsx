@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/Layout";
 import { useAuth } from "@/context/AuthContext";
 import { Gear, ShieldCheck, Buildings, UsersThree, ListMagnifyingGlass } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
+import BackupCard from "@/components/BackupCard";
 
 export default function Settings() {
   const { user } = useAuth();
@@ -84,6 +85,8 @@ export default function Settings() {
             })}
           </div>
         </div>
+
+        <BackupCard />
 
         <div className="te-card p-6">
           <div className="flex items-center gap-2 mb-3">

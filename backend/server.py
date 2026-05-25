@@ -10,12 +10,13 @@ import logging
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from fastapi import FastAPI, APIRouter, Depends, HTTPException, Request, Response, Query
-from fastapi.responses import StreamingResponse
+from fastapi import FastAPI, APIRouter, Depends, HTTPException, Request, Response, Query, UploadFile, File
+from fastapi.responses import StreamingResponse, FileResponse
 from starlette.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func, desc
 import io
+import shutil
 
 from database import engine, get_db, SessionLocal
 import models
@@ -671,6 +672,67 @@ def export_service(
 @api.get("/")
 def root():
     return {"name": "Target Envanter Sistemi", "ok": True}
+
+
+# ======================== BACKUP / RESTORE ========================
+@api.get("/backup/download")
+def download_backup(request: Request, user: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """Download a snapshot of the SQLite database (admin only)."""
+    sqlite_path = os.environ["SQLITE_PATH"]
+    if not os.path.exists(sqlite_path):
+        raise HTTPException(status_code=404, detail="Veritabanı dosyası bulunamadı")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"target_envanter_backup_{timestamp}.db"
+    # Make a temp copy so we don't stream a file mid-write
+    tmp_path = f"/tmp/{filename}"
+    shutil.copy(sqlite_path, tmp_path)
+    log_action(db, user, "create", "backup", details=f"Yedek indirildi: {filename}", request=request)
+    return FileResponse(
+        tmp_path,
+        media_type="application/octet-stream",
+        filename=filename,
+    )
+
+
+@api.post("/backup/restore")
+async def restore_backup(
+    request: Request,
+    file: UploadFile = File(...),
+    user: User = Depends(require_admin),
+):
+    """Restore the SQLite database from an uploaded .db file (admin only)."""
+    if not file.filename.endswith(".db"):
+        raise HTTPException(status_code=400, detail="Sadece .db uzantılı dosyalar kabul edilir")
+
+    content = await file.read()
+    if not content.startswith(b"SQLite format 3"):
+        raise HTTPException(status_code=400, detail="Geçersiz SQLite dosyası (header eşleşmiyor)")
+
+    sqlite_path = os.environ["SQLITE_PATH"]
+
+    # Close all DB connections in the pool
+    engine.dispose()
+
+    # Take a safety copy of the current db before overwrite
+    if os.path.exists(sqlite_path):
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        shutil.copy(sqlite_path, f"{sqlite_path}.before_restore_{ts}")
+
+    # Write the new database file atomically
+    tmp_path = f"{sqlite_path}.new"
+    with open(tmp_path, "wb") as f:
+        f.write(content)
+    os.replace(tmp_path, sqlite_path)
+
+    # Re-ensure schema (in case restored DB is from older version)
+    try:
+        models.Base.metadata.create_all(bind=engine)
+        # Re-seed admin if missing so user can still log in
+        seed_initial_data()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Veritabanı yüklendi fakat şema doğrulanamadı: {e}")
+
+    return {"ok": True, "message": "Veritabanı başarıyla geri yüklendi. Yeniden giriş yapmanız gerekebilir."}
 
 
 app.include_router(api)
